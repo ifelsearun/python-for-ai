@@ -1,4 +1,3 @@
-
 import requests
 import pandas as pd
 from bs4 import BeautifulSoup
@@ -10,9 +9,7 @@ BASE_URL = "https://books.toscrape.com/"
 OUTPUT_FILE = "books_data.xlsx"
 
 # HTTP headers
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; LearningScraper/1.0)"
-}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; LearningScraper/1.0)"}
 
 
 def scrape_books():
@@ -49,9 +46,7 @@ def scrape_books():
                     title = book.select_one("h3 a")["title"]
 
                     # Extract price
-                    price = book.select_one(".price_color").get_text(
-                        strip=True
-                    )
+                    price = book.select_one(".price_color").get_text(strip=True)
 
                     # Extract rating
                     rating_element = book.select_one(".star-rating")
@@ -62,9 +57,7 @@ def scrape_books():
                     )
 
                     # Extract availability
-                    availability_element = book.select_one(
-                        ".availability"
-                    )
+                    availability_element = book.select_one(".availability")
 
                     availability = (
                         availability_element.get_text(" ", strip=True)
@@ -77,13 +70,15 @@ def scrape_books():
                     product_url = urljoin(current_url, product_link)
 
                     # Store book details
-                    books_data.append({
-                        "Title": title,
-                        "Price": price,
-                        "Rating": rating,
-                        "Availability": availability,
-                        "Product URL": product_url
-                    })
+                    books_data.append(
+                        {
+                            "Title": title,
+                            "Price": price,
+                            "Rating": rating,
+                            "Availability": availability,
+                            "Product URL": product_url,
+                        }
+                    )
 
                 except (AttributeError, KeyError, TypeError) as error:
                     print(f"Skipping a book due to an extraction error: {error}")
