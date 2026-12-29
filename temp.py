@@ -23,7 +23,7 @@ import math
 result = math.sqrt(16)
 
 # Import specific functions
-from math import sqrt, pi
+from math import pi, sqrt
 
 result = sqrt(16)
 circle_area = pi * 24**2
@@ -35,7 +35,6 @@ df = pd.DataFrame(data)
 
 # Import everything (avoid this!)
 from math import *
-
 
 import pandas as pd
 
@@ -104,10 +103,11 @@ data = response.json()
 print(data)
 
 
-import requests
 from datetime import datetime, timedelta
-import pandas as pd
+
 import matplotlib.pyplot as plt
+import pandas as pd
+import requests
 
 
 def get_weather_forecast(latitude, longitude):
