@@ -1,8 +1,9 @@
-import requests
-import pandas as pd
-from bs4 import BeautifulSoup
-from urllib.parse import urljoin
 import time
+from urllib.parse import urljoin
+
+import pandas as pd
+import requests
+from bs4 import BeautifulSoup
 
 # Website URL
 BASE_URL = "https://books.toscrape.com/"
