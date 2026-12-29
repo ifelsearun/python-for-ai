@@ -1,29 +1,7 @@
-class BaseModel:
-    def __init__(self, model_name):
-        self.model_name = model_name
-        self.is_loaded = False
-    
-    def load(self):
-        print(f"Loading {self.model_name}...")
-        self.is_loaded = True
+import os
 
-class TextModel(BaseModel):
-    def __init__(self, model_name, max_length=1000):
-        super().__init__(model_name)
-        self.max_length = max_length
-    
-    def process_text(self, text):
-        if not self.is_loaded:
-            self.load()
-        # Truncate if needed
-        if len(text) > self.max_length:
-            text = text[:self.max_length]
-        return f"Processed: {text}"
+# Read from environment
+api_key = os.environ.get('API_KEY')
+database = os.environ.get('DATABASE_NAME')
 
-# Use the model - with named arguments
-model = TextModel(model_name="gpt-3.5-turbo", max_length=100)
-
-# Call method - notice no 'self' parameter needed
-result = model.process_text(text="Hello world")
-print(f"result: {result}")
-output = model.process_text(text="ai is dangerous")
+print(f"Using API_KEY: {api_key}")
