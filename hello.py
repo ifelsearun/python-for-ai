@@ -1,12 +1,15 @@
 import os
 
-from dotenv import load_dotenv
 
-load_dotenv()
+def calculate_total(items):
+    total = 0
+    for item in items:
+        total += item["price"] * item["quantity"]
+    return total
 
-# Read from environment
-api_key = os.environ.get('API_KEY')
-database = os.environ.get('DATABASE_URL')
 
-print(f"Using API_KEY: {api_key}")
-print(f"Using database: {database}")
+shopping_cart = [
+    {"name": "apple", "price": 0.5, "quantity": 6},
+    {"name": "banana", "price": 0.3, "quantity": 8},
+]
+print(calculate_total(shopping_cart))
